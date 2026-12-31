@@ -1,43 +1,44 @@
 ---
-import i18next, { t } from 'i18next';
-import { localizePath } from 'astro-i18next';
+import { format, getI18n, localizePath } from '~/utils/i18n';
 import { Icon } from 'astro-icon/components';
 import SiteLayout from '~/layouts/SiteLayout.astro';
 import wechat from '~/assets/images/wechat-official.png';
 import { apps, platforms, music, flyy, see } from '~/data/apps';
 
+const { locale, t } = getI18n(Astro.url);
+const labels = t.main.apps;
 const history = [
   {
     year: 2026,
     events: [
-      { app: music, name: t('about.harmony') },
-      { app: music, name: t('about.ios') },
+      { app: music, name: t.about.harmony },
+      { app: music, name: t.about.ios },
     ],
   },
-  { year: 2025, events: [{ app: music, name: t('about.android') }] },
+  { year: 2025, events: [{ app: music, name: t.about.android }] },
   {
     year: 2024,
     events: [
-      { app: flyy, name: t('main.apps.item4.title') },
-      { app: see, name: t('main.apps.item3.title'), removed: true },
+      { app: flyy, name: labels[flyy.key].title },
+      { app: see, name: labels[see.key].title, removed: true },
     ],
   },
-  { year: 2016, events: [{ app: see, name: t('about.see') }] },
+  { year: 2016, events: [{ app: see, name: t.about.see }] },
 ];
 ---
 
 <SiteLayout page="about">
   <article>
-    <h1>{t('about.title')}</h1>
+    <h1>{t.about.title}</h1>
     <p class="stats">
-      <span>{t('main.apps.appCount', { count: apps.length })}</span>
-      <span>{t('main.apps.platformCount', { count: platforms.size })}</span>
-      <span>{t('about.since')}</span>
+      <span>{format(labels.appCount, { count: apps.length })}</span>
+      <span>{format(labels.platformCount, { count: platforms.size })}</span>
+      <span>{t.about.since}</span>
     </p>
 
-    <p>{t('about.intro')}</p>
+    <p>{t.about.intro}</p>
     <p>
-      <a href={localizePath('/') + '#apps'}>{t('about.myApps')}</a>{i18next.language === 'en' && ' '}{t('about.story')}
+      <a href={localizePath('/', locale) + '#apps'}>{t.about.myApps}</a>{locale === 'en' && ' '}{t.about.story}
     </p>
 
     <div class="social">
@@ -47,32 +48,32 @@ const history = [
       <a href="https://github.com/Caij" target="_blank" rel="noopener noreferrer">
         <Icon name="tabler:brand-github" size={16} /> GitHub
       </a>
-      <a href="#wechat"><Icon name="tabler:brand-wechat" size={16} />{t('about.wechat')}</a>
+      <a href="#wechat"><Icon name="tabler:brand-wechat" size={16} />{t.about.wechat}</a>
       <a href="https://weibo.com/u/2300562462" target="_blank" rel="noopener noreferrer">
-        <Icon name="tabler:brand-weibo" size={17} />{t('about.weibo')}
+        <Icon name="tabler:brand-weibo" size={17} />{t.about.weibo}
       </a>
       <a
         href="https://www.xiaohongshu.com/user/profile/683ff476000000001d0152bb"
         target="_blank"
         rel="noopener noreferrer"
-        title={t('about.xiaohongshuId', { id: '49630271134' })}
+        title={format(t.about.xiaohongshuId, { id: '49630271134' })}
       >
-        <Icon name="tabler:book-2" size={16} />{t('about.xiaohongshu')}
+        <Icon name="tabler:book-2" size={16} />{t.about.xiaohongshu}
       </a>
-      <a href="#changelog"><Icon name="tabler:history" size={16} />{t('about.updates')}</a>
+      <a href="#changelog"><Icon name="tabler:history" size={16} />{t.about.updates}</a>
     </div>
 
     <a id="wechat" href={wechat.src} target="_blank" rel="noopener noreferrer" data-astro-reload>
       <div>
-        <span>{t('about.wechat')}</span>
+        <span>{t.about.wechat}</span>
         <strong lang="zh">就是个程序员</strong>
       </div>
-      <img src={wechat.src} width={wechat.width} height={wechat.height} alt={t('about.qr')} />
+      <img src={wechat.src} width={wechat.width} height={wechat.height} alt={t.about.qr} />
       <Icon name="tabler:chevron-right" size={18} />
     </a>
 
     <section id="changelog" aria-labelledby="updates">
-      <h2 id="updates">{t('about.updates')}</h2>
+      <h2 id="updates">{t.about.updates}</h2>
       {
         history.map(({ year, events }) => (
           <div class="year">
@@ -80,7 +81,7 @@ const history = [
             <ul>
               {events.map(({ app, name, removed = false }) => (
                 <li>
-                  <span class:list={['status', { removed }]}>{t(removed ? 'about.removed' : 'about.released')}</span>
+                  <span class:list={['status', { removed }]}>{removed ? t.about.removed : t.about.released}</span>
                   <a href={app.href} target="_blank" rel="noopener noreferrer">
                     <img src={app.icon.src} width="17" height="17" alt="" />
                     {name}

@@ -1,25 +1,11 @@
 ---
-import i18next from "i18next";
-import {localizeUrl} from "astro-i18next";
 import { SITE } from 'astrowind:config';
+import { getI18n, localizePath, type Locale } from '~/utils/i18n';
 
-const supportedLanguages = i18next.languages;
-const currentUrl = new URL(Astro.url.pathname, SITE.site).href;
+const { locale, alternate } = getI18n(Astro.url);
+const pageUrl = (lang: Locale) => new URL(localizePath(Astro.url.pathname, lang), SITE.site).href;
 ---
 
-{
-  supportedLanguages.map(
-    (supportedLanguage) => (
-    <link
-      rel="alternate"
-      hreflang={supportedLanguage}
-      href={localizeUrl(currentUrl, supportedLanguage)} />
-    )
-  )
-}
-{
-  <link
-    rel="alternate"
-    hreflang="x-default"
-    href={localizeUrl(currentUrl, "en")} />
-}
+<link rel="alternate" hreflang={locale} href={pageUrl(locale)} />
+<link rel="alternate" hreflang={alternate} href={pageUrl(alternate)} />
+<link rel="alternate" hreflang="x-default" href={pageUrl('en')} />

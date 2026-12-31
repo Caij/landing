@@ -1,6 +1,5 @@
 ---
-import i18next, { t } from 'i18next';
-import { localizePath } from 'astro-i18next';
+import { getI18n, localizePath } from '~/utils/i18n';
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/Layout.astro';
 
@@ -9,41 +8,40 @@ interface Props {
 }
 
 const { page } = Astro.props;
+const { locale, alternate, t } = getI18n(Astro.url);
+const homePath = localizePath('/', locale);
 const isHome = page === 'apps';
 const metadata = {
-  title: isHome ? t('site.title') : t('about.title'),
-  description: isHome ? t('site.description') : t('about.intro'),
+  title: isHome ? t.site.title : t.about.title,
+  description: isHome ? t.site.description : t.about.intro,
   ignoreTitleTemplate: true,
-  openGraph: { locale: i18next.language },
+  openGraph: { locale },
 };
-const alternate = i18next.language === 'zh' ? 'en' : 'zh';
 const email = 'app.service.pub@gmail.com';
 ---
 
 <Layout metadata={metadata}>
   <div class="site" id="top">
     <header class:list={{ sticky: !isHome }}>
-      <a class="wordmark" href={isHome ? '#top' : localizePath('/')}>Caij</a>
+      <a class="wordmark" href={isHome ? '#top' : homePath}>Caij</a>
       <button
         type="button"
         id="menu-toggle"
         aria-controls="navigation"
         aria-expanded="false"
-        aria-label={t('main.menu')}
+        aria-label={t.main.menu}
       >
         <Icon name="tabler:menu" size={22} />
       </button>
       <nav id="navigation">
-        <a href={isHome ? '#apps' : localizePath('/')} aria-current={isHome ? 'page' : undefined}
-          >{t('main.apps.title')}</a
-        >
-        <a href={localizePath('/about/')} aria-current={isHome ? undefined : 'page'}>{t('main.header.about')}</a>
-        <a href={`mailto:${email}`}>{t('main.contact')}</a>
+        <a href={isHome ? '#apps' : homePath} aria-current={isHome ? 'page' : undefined}>{t.main.apps.title}</a>
+        <a href={localizePath('/about/', locale)} aria-current={isHome ? undefined : 'page'}>{t.main.header.about}</a>
+        <a href={`mailto:${email}`}>{t.main.contact}</a>
         <span class="divider" aria-hidden="true"></span>
         <a href={localizePath(Astro.url.pathname, alternate)} lang={alternate} hreflang={alternate} data-astro-reload>
           {alternate === 'en' ? 'English' : '中文'}
         </a>
-        <button type="button" data-aw-toggle-color-scheme aria-label={t('main.theme')}>
+        <button type="button" data-aw-toggle-color-scheme aria-label={t.main.theme}>
           <Icon name="tabler:moon" size={20} class="dark:hidden" />
           <Icon name="tabler:sun" size={20} class="hidden dark:block" />
         </button>
@@ -55,7 +53,7 @@ const email = 'app.service.pub@gmail.com';
             id="search-toggle"
             aria-controls="search"
             aria-expanded="false"
-            aria-label={t('main.apps.search')}
+            aria-label={t.main.apps.search}
           >
             <Icon name="tabler:search" size={20} />
           </button>

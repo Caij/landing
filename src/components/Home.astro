@@ -1,30 +1,32 @@
 ---
-import i18next, { t } from 'i18next';
+import { format, getI18n } from '~/utils/i18n';
 import { Icon } from 'astro-icon/components';
 import SiteLayout from '~/layouts/SiteLayout.astro';
 import { apps, platforms } from '~/data/apps';
 
+const { locale, t } = getI18n(Astro.url);
+const labels = t.main.apps;
 const categories = [...new Set(apps.map((app) => app.category))];
 const filters = [
-  { key: 'all', label: t('main.apps.all') },
-  ...categories.map((key) => ({ key, label: t(`main.apps.${key}`) })),
+  { key: 'all', label: labels.all },
+  ...categories.map((key) => ({ key, label: labels[key] })),
   { key: 'Android', label: 'Android' },
   { key: 'iOS', label: 'iOS' },
-  { key: 'HarmonyOS', label: t('main.apps.harmony') },
-  { key: 'desktop', label: t('main.apps.desktop') },
+  { key: 'HarmonyOS', label: labels.harmony },
+  { key: 'desktop', label: labels.desktop },
 ];
 ---
 
 <SiteLayout page="apps">
   <div class="home">
     <div class="intro">
-      <h1>{t('main.apps.headline')}{i18next.language === 'en' && ' '}<span>{t('main.apps.title')}</span></h1>
+      <h1>{labels.headline}{locale === 'en' && ' '}<span>{labels.title}</span></h1>
       <p class="stats">
-        <span>{t('main.apps.appCount', { count: apps.length })}</span>
-        <span>{t('main.apps.categoryCount', { count: categories.length })}</span>
-        <span>{t('main.apps.platformCount', { count: platforms.size })}</span>
+        <span>{format(labels.appCount, { count: apps.length })}</span>
+        <span>{format(labels.categoryCount, { count: categories.length })}</span>
+        <span>{format(labels.platformCount, { count: platforms.size })}</span>
       </p>
-      <div class="filters" role="group" aria-label={t('main.apps.filters')}>
+      <div class="filters" role="group" aria-label={labels.filters}>
         {
           filters.map(({ key, label }) => (
             <button type="button" data-filter={key} aria-pressed={key === 'all' ? 'true' : 'false'}>
@@ -35,30 +37,30 @@ const filters = [
       </div>
       <div id="search" hidden>
         <Icon name="tabler:search" size={18} />
-        <input type="search" placeholder={t('main.apps.search')} aria-label={t('main.apps.search')} />
-        <button type="button" aria-label={t('main.apps.close')}><Icon name="tabler:x" size={18} /></button>
+        <input type="search" placeholder={labels.search} aria-label={labels.search} />
+        <button type="button" aria-label={labels.close}><Icon name="tabler:x" size={18} /></button>
       </div>
     </div>
     <section id="apps" aria-labelledby="apps-title">
-      <h2 id="apps-title">{t('main.apps.featured')}</h2>
+      <h2 id="apps-title">{labels.featured}</h2>
       <ul>
         {
           apps.map(({ key, icon, href, category, platforms }) => {
             const desktop = platforms.some((platform) => ['macOS', 'Linux', 'Windows'].includes(platform));
             const tags = [category, ...platforms];
             if (desktop) tags.push('desktop');
-            if (platforms.includes('HarmonyOS')) tags.push(t('main.apps.harmony'));
+            if (platforms.includes('HarmonyOS')) tags.push(labels.harmony);
             return (
               <li data-tags={tags.join(' ')}>
                 <a href={href} target="_blank" rel="noopener noreferrer">
                   <img src={icon.src} alt="" width="100" height="100" />
                   <div>
-                    <h3>{t(`main.apps.${key}.title`)}</h3>
-                    <p>{t(`main.apps.${key}.description`)}</p>
+                    <h3>{labels[key].title}</h3>
+                    <p>{labels[key].description}</p>
                     <div class="tags">
-                      <span>{t(`main.apps.${category}`)}</span>
+                      <span>{labels[category]}</span>
                       <span title={platforms.join(', ')}>
-                        {platforms.length > 1 ? t('main.apps.crossPlatform') : platforms[0]}
+                        {platforms.length > 1 ? labels.crossPlatform : platforms[0]}
                       </span>
                       <Icon name="tabler:device-mobile" size={14} />
                       {desktop && <Icon name="tabler:device-laptop" size={15} />}
@@ -70,7 +72,7 @@ const filters = [
           })
         }
       </ul>
-      <p id="empty" role="status" hidden>{t('main.apps.empty')}</p>
+      <p id="empty" role="status" hidden>{labels.empty}</p>
     </section>
   </div>
 </SiteLayout>

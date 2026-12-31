@@ -1,5 +1,6 @@
 ---
 import { getPermalink } from '~/utils/permalinks';
+import { getLocale } from '~/utils/i18n';
 
 import { APP_BLOG } from 'astrowind:config';
 import type { Post } from '~/types';
@@ -31,7 +32,7 @@ const { tags, class: className = 'text-sm', title = undefined, isCategory = fals
               tag.title
             ) : (
               <a
-                href={getPermalink(tag.slug, isCategory ? 'category' : 'tag')}
+                href={getPermalink(tag.slug, isCategory ? 'category' : 'tag', getLocale(Astro.url))}
                 class="text-muted dark:text-slate-300 hover:text-primary dark:hover:text-gray-200"
               >
                 {tag.title}

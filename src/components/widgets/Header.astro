@@ -8,7 +8,7 @@ import Button from '~/components/ui/Button.astro';
 import { getHomePermalink } from '~/utils/permalinks';
 import { trimSlash, getAsset } from '~/utils/permalinks';
 import type { CallToAction } from '~/types';
-import { LanguageSelector } from "astro-i18next/components";
+import { getI18n, localizePath } from '~/utils/i18n';
 
 interface Link {
   text?: string;
@@ -49,6 +49,7 @@ const {
 } = Astro.props;
 
 const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
+const { locale, alternate } = getI18n(Astro.url);
 ---
 
 <header
@@ -75,7 +76,7 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
     ]}
   >
     <div class:list={[{ 'mr-auto rtl:mr-0 rtl:ml-auto': position === 'right' }, 'flex justify-between']}>
-      <a class="flex items-center" href={getHomePermalink()}>
+      <a class="flex items-center" href={getHomePermalink(locale)}>
         <Logo />
       </a>
       <div class="flex items-center md:hidden">
@@ -151,7 +152,13 @@ const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
             )
           }
 
-          <LanguageSelector showFlag={false} class="languages font-semibold text-xs dark:md:bg-dark" />
+          <select class="languages font-semibold text-xs dark:md:bg-dark" onchange="location.href = this.value">
+            {[locale, alternate].map((lang) => (
+              <option value={localizePath(Astro.url.pathname, lang)} selected={lang === locale}>
+                {lang === 'en' ? 'English' : '中文'}
+              </option>
+            ))}
+          </select>
         </div>
         {
           actions?.length ? (

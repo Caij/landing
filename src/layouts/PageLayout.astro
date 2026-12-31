@@ -5,8 +5,7 @@ import Footer from '~/components/widgets/Footer.astro';
 
 
 import type { MetaData } from '~/types';
-import {getHomePermalink, getPermalink} from "../utils/permalinks";
-import { t } from "i18next";
+import { getI18n } from '~/utils/i18n';
 
 export interface Props {
   metadata?: MetaData;
@@ -14,13 +13,13 @@ export interface Props {
 }
 
 const { metadata } = Astro.props;
+const { t } = getI18n(Astro.url);
 
 const headerData = {
   links: [
-    // { text: t("main.header.home"), href: getHomePermalink() },
-    { text: t("main.header.puremusic"), href: `https://music.caij.xyz`, target: "_blank" },
-    { text: t("main.header.flyy"), href: `https://flyy.caij.xyz`, target: "_blank" },
-    { text: t("main.header.see"), href: `https://see.caij.xyz`, target: "_blank" },
+    { text: t.main.header.puremusic, href: 'https://music.caij.xyz', target: '_blank' },
+    { text: t.main.header.flyy, href: 'https://flyy.caij.xyz', target: '_blank' },
+    { text: t.main.header.see, href: 'https://see.caij.xyz', target: '_blank' },
   ],
   position: "left"
 }
@@ -28,7 +27,7 @@ const headerData = {
 const footerData =  {
   links: [
     {
-      title: t("main.support"),
+      title: t.main.support,
       links: [
         { text: 'app.service.pub@gmail.com', href: 'mailto:app.service.pub@gmail.com' },
         { text: 'Twitter&X', href: 'https://x.com/ethandkv' },

@@ -4,8 +4,7 @@ import { SITE, APP_BLOG } from 'astrowind:config';
 
 import { trim } from '~/utils/utils';
 
-import i18next from "i18next";
-import { localizePath } from "astro-i18next";
+import { localizePath, type Locale } from '~/utils/i18n';
 
 export const trimSlash = (s: string) => trim(trim(s, '/'));
 const createPath = (...params: string[]) => {
@@ -42,7 +41,7 @@ export const getCanonical = (path = ''): string | URL => {
 };
 
 /** */
-export const getPermalink = (slug = '', type = 'page'): string => {
+export const getPermalink = (slug = '', type = 'page', locale: Locale = 'en'): string => {
   let permalink: string;
 
   if (
@@ -57,12 +56,10 @@ export const getPermalink = (slug = '', type = 'page'): string => {
 
   switch (type) {
     case 'home':
-      permalink = getHomePermalink();
-      break;
+      return getHomePermalink(locale);
 
     case 'blog':
-      permalink = getBlogPermalink();
-      break;
+      return getBlogPermalink(locale);
 
     case 'asset':
       permalink = getAsset(slug);
@@ -86,14 +83,14 @@ export const getPermalink = (slug = '', type = 'page'): string => {
       break;
   }
 
-  return definitivePermalink(permalink);
+  return createPath(BASE_PATHNAME, localizePath(permalink, locale));
 };
 
 /** */
-export const getHomePermalink = (): string => getPermalink('/');
+export const getHomePermalink = (locale: Locale = 'en'): string => getPermalink('/', 'page', locale);
 
 /** */
-export const getBlogPermalink = (): string => getPermalink(BLOG_BASE);
+export const getBlogPermalink = (locale: Locale = 'en'): string => getPermalink(BLOG_BASE, 'page', locale);
 
 /** */
 export const getAsset = (path: string): string =>
@@ -104,31 +101,28 @@ export const getAsset = (path: string): string =>
     .join('/');
 
 /** */
-const definitivePermalink = (permalink: string): string => createPath(BASE_PATHNAME, localizePath(permalink, i18next.language));
-
-/** */
-export const applyGetPermalinks = (menu: object = {}) => {
+export const applyGetPermalinks = (menu: object = {}, locale: Locale = 'en') => {
   if (Array.isArray(menu)) {
-    return menu.map((item) => applyGetPermalinks(item));
+    return menu.map((item) => applyGetPermalinks(item, locale));
   } else if (typeof menu === 'object' && menu !== null) {
     const obj = {};
     for (const key in menu) {
       if (key === 'href') {
         if (typeof menu[key] === 'string') {
-          obj[key] = getPermalink(menu[key]);
+          obj[key] = getPermalink(menu[key], 'page', locale);
         } else if (typeof menu[key] === 'object') {
           if (menu[key].type === 'home') {
-            obj[key] = getHomePermalink();
+            obj[key] = getHomePermalink(locale);
           } else if (menu[key].type === 'blog') {
-            obj[key] = getBlogPermalink();
+            obj[key] = getBlogPermalink(locale);
           } else if (menu[key].type === 'asset') {
             obj[key] = getAsset(menu[key].url);
           } else if (menu[key].url) {
-            obj[key] = getPermalink(menu[key].url, menu[key].type);
+            obj[key] = getPermalink(menu[key].url, menu[key].type, locale);
           }
         }
       } else {
-        obj[key] = applyGetPermalinks(menu[key]);
+        obj[key] = applyGetPermalinks(menu[key], locale);
       }
     }
     return obj;
