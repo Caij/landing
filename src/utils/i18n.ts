@@ -4,6 +4,8 @@ import zh from '../../public/locales/zh/translation.json';
 export type Locale = 'en' | 'zh';
 
 const translations = { en, zh } satisfies Record<Locale, typeof en>;
+export const supportedLocales = Object.keys(translations);
+export const localePreferenceKey = 'preferredLocale';
 
 export function getLocale(url: URL): Locale {
   return url.pathname.split('/')[1] === 'zh' ? 'zh' : 'en';

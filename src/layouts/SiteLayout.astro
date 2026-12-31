@@ -38,7 +38,13 @@ const email = 'app.service.pub@gmail.com';
         <a href={localizePath('/about/', locale)} aria-current={isHome ? undefined : 'page'}>{t.main.header.about}</a>
         <a href={`mailto:${email}`}>{t.main.contact}</a>
         <span class="divider" aria-hidden="true"></span>
-        <a href={localizePath(Astro.url.pathname, alternate)} lang={alternate} hreflang={alternate} data-astro-reload>
+        <a
+          href={localizePath(Astro.url.pathname, alternate)}
+          lang={alternate}
+          hreflang={alternate}
+          data-language-switch
+          data-astro-reload
+        >
           {alternate === 'en' ? 'English' : '中文'}
         </a>
         <button type="button" data-aw-toggle-color-scheme aria-label={t.main.theme}>
@@ -69,11 +75,36 @@ const email = 'app.service.pub@gmail.com';
 </Layout>
 
 <script>
+  import { localePreferenceKey } from '~/utils/i18n';
+
+  function updateLanguageLink() {
+    const link = document.querySelector<HTMLAnchorElement>('a[data-language-switch]');
+    if (link) {
+      link.search = location.search;
+      link.hash = location.hash;
+    }
+  }
+
+  window.addEventListener('hashchange', updateLanguageLink);
   document.addEventListener('astro:page-load', () => {
     const site = document.querySelector<HTMLElement>('.site');
     if (!site) return;
     const menu = site.querySelector<HTMLButtonElement>('#menu-toggle')!;
     const navigation = site.querySelector<HTMLElement>('#navigation')!;
+    const languageLink = navigation.querySelector<HTMLAnchorElement>('a[data-language-switch]')!;
+    updateLanguageLink();
+
+    function chooseLanguage(event: MouseEvent) {
+      if (event.button > 1) return;
+      updateLanguageLink();
+      try {
+        localStorage.setItem(localePreferenceKey, languageLink.hreflang);
+      } catch {
+        // The link still opens the selected language when storage is blocked.
+      }
+    }
+    languageLink.addEventListener('click', chooseLanguage);
+    languageLink.addEventListener('auxclick', chooseLanguage);
 
     function showMenu(open: boolean) {
       menu.setAttribute('aria-expanded', String(open));

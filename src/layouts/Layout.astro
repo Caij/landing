@@ -15,7 +15,7 @@ import { ViewTransitions } from 'astro:transitions';
 
 import type { MetaData as MetaDataType } from '~/types';
 
-import { getLocale } from '~/utils/i18n';
+import { getLocale, localePreferenceKey, supportedLocales } from '~/utils/i18n';
 import HeadHrefLangsWithDefault from "./HeadHrefLangsWithDefault.astro";
 
 export interface Props {
@@ -30,6 +30,29 @@ const { metadata = {} } = Astro.props;
 <html lang={getLocale(Astro.url)} class="2xl:text-[20px]">
   <head>
     <CommonMeta />
+    <script is:inline define:vars={{ localePreferenceKey, supportedLocales }}>
+      if (location.pathname !== '/') return;
+      // Keep the current language when following a link back to the homepage.
+      if (document.referrer && new URL(document.referrer).origin === location.origin) return;
+
+      let preferred;
+      try {
+        preferred = localStorage.getItem(localePreferenceKey);
+      } catch {
+        // The browser language list is still available when storage is blocked.
+      }
+      if (!supportedLocales.includes(preferred)) {
+        const languages = navigator.languages?.length ? navigator.languages : [navigator.language];
+        preferred = languages
+          .map((tag) => tag.toLowerCase().split('-')[0])
+          .find((lang) => supportedLocales.includes(lang));
+      }
+      if (preferred === 'zh') {
+        const url = new URL(location.href);
+        url.pathname = '/zh/';
+        location.replace(url.href);
+      }
+    </script>
     <Favicons />
     <CustomStyles />
     <ApplyColorMode />
@@ -41,24 +64,6 @@ const { metadata = {} } = Astro.props;
     <ViewTransitions fallback="swap" />
     
     <script>
-      const supportedLanguages = ['zh'];
-
-      function getLocalizedPath(pathname) {
-        if (supportedLanguages.some((lang) => pathname.startsWith(`/${lang}`))) {
-          return pathname;
-        }
-        // 获取浏览器语言偏好
-        const browserLanguage = navigator.language || navigator.userLanguage;
-        const preferredLanguage = supportedLanguages.find((lang) => browserLanguage.startsWith(lang));
-        
-        if (preferredLanguage) {
-          // 插入语言标识符 
-          return `/${preferredLanguage}${pathname}`;
-        } else {
-          return pathname
-        }
-      }
-      
       // 定义一个键来标识会话期间是否首次访问
       const sessionFirstVisitKey = 'isSessionFirstVisit';
       const fromKey = "from"
@@ -69,12 +74,6 @@ const { metadata = {} } = Astro.props;
             const from = urlParams.get(fromKey);
             sessionStorage.setItem(fromKey, from);
             sessionStorage.setItem(sessionFirstVisitKey, 'false');
-            const currentPath = window.location.pathname;
-            const localizedPath = getLocalizedPath(currentPath);
-
-            if (currentPath !== localizedPath) {
-              window.location.replace(localizedPath);
-            }
           }
           const from = sessionStorage.getItem(fromKey);
           if (from === "google") {
