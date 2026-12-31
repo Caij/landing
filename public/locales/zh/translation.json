@@ -1,33 +1,65 @@
 {
   "site": {
     "title": "Caij",
-    "description": "好用的App开发者"
+    "description": "Caij 的应用作品，包括棉花音乐、Flyy 和 See 微博。"
+  },
+  "about": {
+    "title": "关于 Caij",
+    "since": "自 2016 年起独立开发",
+    "intro": "大家好，我是 Caij，独立开发应用程序和开源软件。2016 年，我开始参与开源项目和独立开发应用程序。",
+    "myApps": "这些应用",
+    "story": "简洁小巧，功能专注，每个应用都能很好地解决你的需求，而且很多都是免费的。你可以看看其他用户对它们的评价。",
+    "wechat": "微信公众号",
+    "qr": "查看「就是个程序员」微信公众号二维码原图",
+    "weibo": "微博",
+    "xiaohongshu": "小红书",
+    "xiaohongshuId": "小红书号：{{id}}",
+    "updates": "更新日志",
+    "released": "上线",
+    "removed": "下架",
+    "harmony": "棉花音乐鸿蒙版",
+    "ios": "棉花音乐 iOS 版",
+    "android": "棉花音乐 Android 版",
+    "see": "See 第三方微博客户端"
   },
   "main": {
+    "menu": "导航菜单",
+    "contact": "联系我",
+    "theme": "切换浅色和深色模式",
     "header": {
       "puremusic": "棉花音乐",
       "flyy": "Flyy(Twitter&X)",
-      "mediadownload": "视频下载器",
       "see": "See微博",
       "about": "关于"
     },
     "apps": {
-      "title": "开发者的更多App",
+      "title": "应用",
+      "headline": "用心打造的",
+      "featured": "精选应用",
+      "appCount": "{{count}} 款应用",
+      "categoryCount": "{{count}} 个类别",
+      "platformCount": "支持 {{count}} 个平台",
+      "filters": "筛选应用",
+      "all": "全部",
+      "music": "音乐播放",
+      "social": "社交",
+      "desktop": "桌面端",
+      "harmony": "鸿蒙",
+      "crossPlatform": "跨平台",
+      "search": "搜索应用",
+      "empty": "没有找到匹配的应用",
+      "close": "关闭",
       "item1": {
         "title": "棉花音乐",
-        "description": "一个简洁的音乐播放器，支持本地文件、挂载云盘音乐、Emby Jelly Subsonic等媒体服务"
-      },
-      "item2": {
-        "title": "视频下载器",
-        "description": "支持youtube、instargram、Twitter、facebook、spotify、tt 媒体文件下载"
+        "description": "播放本地、网盘和 NAS 里的音乐"
       },
       "item3": {
         "title": "See",
-        "description": "一个简洁无广告的微博App"
+        "description": "清爽无广告的微博客户端"
       },
       "item4": {
-        "title": "Flyy Twitter&X App",
-        "description": "简洁无广告的Twitter&X App"
+        "title": "Flyy",
+        "description": "浏览 X（Twitter）动态，管理书签和列表"
       }
     },
     "privacy": "隐私协议",

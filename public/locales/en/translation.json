@@ -1,33 +1,65 @@
 {
   "site": {
     "title": "Caij",
-    "description": "Developer of useful apps"
+    "description": "Explore apps by Caij, including Cotton Music, Flyy, and See for Weibo."
+  },
+  "about": {
+    "title": "About Caij",
+    "since": "Indie developer since 2016",
+    "intro": "Hi, I’m Caij. I build apps and open-source software independently. I started working on open-source projects and building my own apps in 2016.",
+    "myApps": "My apps",
+    "story": "are small and simple. Each focuses on solving a specific problem well, and many are free. You can also see what other users think of them.",
+    "wechat": "WeChat Official Account",
+    "qr": "Open the full-size WeChat QR code for 就是个程序员",
+    "weibo": "Weibo",
+    "xiaohongshu": "Xiaohongshu",
+    "xiaohongshuId": "Xiaohongshu ID: {{id}}",
+    "updates": "Changelog",
+    "released": "Released",
+    "removed": "Delisted",
+    "harmony": "Cotton Music for HarmonyOS",
+    "ios": "Cotton Music for iOS",
+    "android": "Cotton Music for Android",
+    "see": "See, a third-party Weibo client"
   },
   "main": {
+    "menu": "Navigation menu",
+    "contact": "Contact",
+    "theme": "Toggle light and dark mode",
     "header": {
       "puremusic": "PureMusic",
       "flyy": "Flyy(Twitter&X)",
-      "mediadownload": "Media Download Kit",
       "see": "See Weibo",
       "about": "About"
     },
     "apps": {
-      "title": "More Apps by Developer",
+      "title": "Apps",
+      "headline": "Carefully Crafted",
+      "featured": "Featured",
+      "appCount": "{{count}} apps",
+      "categoryCount": "{{count}} categories",
+      "platformCount": "{{count}} platforms",
+      "filters": "Filter apps",
+      "all": "All",
+      "music": "Music",
+      "social": "Social",
+      "desktop": "Desktop",
+      "harmony": "HarmonyOS",
+      "crossPlatform": "Cross-platform",
+      "search": "Search apps",
+      "empty": "No matching apps",
+      "close": "Close",
       "item1": {
-        "title": "PureMusic",
-        "description": "A music player that supports cloud drive audio and Emby Jelly Subsonic media services"
-      },
-      "item2": {
-        "title": "VideoDownload",
-        "description": "youtube、instargram、Twitter、facebook、spotify、tt media download"
+        "title": "Cotton Music",
+        "description": "Play local, cloud, and NAS music"
       },
       "item3": {
         "title": "See",
-        "description": "A clean app for Weibo"
+        "description": "A clean, ad-free client for Weibo"
       },
       "item4": {
-        "title": "Flyy Twitter&X App",
-        "description": "Clean、Beautiful、NO ADs Twitter&X App"
+        "title": "Flyy",
+        "description": "Browse X (Twitter) and organize bookmarks"
       }
     },
     "privacy": "Privacy Policy",

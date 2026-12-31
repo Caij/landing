@@ -1,0 +1,388 @@
+---
+import i18next, { t } from 'i18next';
+import { localizePath } from 'astro-i18next';
+import { Icon } from 'astro-icon/components';
+import SiteLayout from '~/layouts/SiteLayout.astro';
+import wechat from '~/assets/images/wechat-official.png';
+import { apps, platforms, music, flyy, see } from '~/data/apps';
+
+const history = [
+  {
+    year: 2026,
+    events: [
+      { app: music, name: t('about.harmony') },
+      { app: music, name: t('about.ios') },
+    ],
+  },
+  { year: 2025, events: [{ app: music, name: t('about.android') }] },
+  {
+    year: 2024,
+    events: [
+      { app: flyy, name: t('main.apps.item4.title') },
+      { app: see, name: t('main.apps.item3.title'), removed: true },
+    ],
+  },
+  { year: 2016, events: [{ app: see, name: t('about.see') }] },
+];
+---
+
+<SiteLayout page="about">
+  <article>
+    <h1>{t('about.title')}</h1>
+    <p class="stats">
+      <span>{t('main.apps.appCount', { count: apps.length })}</span>
+      <span>{t('main.apps.platformCount', { count: platforms.size })}</span>
+      <span>{t('about.since')}</span>
+    </p>
+
+    <p>{t('about.intro')}</p>
+    <p>
+      <a href={localizePath('/') + '#apps'}>{t('about.myApps')}</a>{i18next.language === 'en' && ' '}{t('about.story')}
+    </p>
+
+    <div class="social">
+      <a href="https://x.com/ethandkv" target="_blank" rel="noopener noreferrer">
+        <Icon name="tabler:brand-x" size={15} /> X (Twitter)
+      </a>
+      <a href="https://github.com/Caij" target="_blank" rel="noopener noreferrer">
+        <Icon name="tabler:brand-github" size={16} /> GitHub
+      </a>
+      <a href="#wechat"><Icon name="tabler:brand-wechat" size={16} />{t('about.wechat')}</a>
+      <a href="https://weibo.com/u/2300562462" target="_blank" rel="noopener noreferrer">
+        <Icon name="tabler:brand-weibo" size={17} />{t('about.weibo')}
+      </a>
+      <a
+        href="https://www.xiaohongshu.com/user/profile/683ff476000000001d0152bb"
+        target="_blank"
+        rel="noopener noreferrer"
+        title={t('about.xiaohongshuId', { id: '49630271134' })}
+      >
+        <Icon name="tabler:book-2" size={16} />{t('about.xiaohongshu')}
+      </a>
+      <a href="#changelog"><Icon name="tabler:history" size={16} />{t('about.updates')}</a>
+    </div>
+
+    <a id="wechat" href={wechat.src} target="_blank" rel="noopener noreferrer" data-astro-reload>
+      <div>
+        <span>{t('about.wechat')}</span>
+        <strong lang="zh">就是个程序员</strong>
+      </div>
+      <img src={wechat.src} width={wechat.width} height={wechat.height} alt={t('about.qr')} />
+      <Icon name="tabler:chevron-right" size={18} />
+    </a>
+
+    <section id="changelog" aria-labelledby="updates">
+      <h2 id="updates">{t('about.updates')}</h2>
+      {
+        history.map(({ year, events }) => (
+          <div class="year">
+            <h3>{year}</h3>
+            <ul>
+              {events.map(({ app, name, removed = false }) => (
+                <li>
+                  <span class:list={['status', { removed }]}>{t(removed ? 'about.removed' : 'about.released')}</span>
+                  <a href={app.href} target="_blank" rel="noopener noreferrer">
+                    <img src={app.icon.src} width="17" height="17" alt="" />
+                    {name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+  </article>
+</SiteLayout>
+
+<style>
+  article {
+    --blue: #315ae4;
+    --node: #345de8;
+    max-width: 720px;
+    margin: auto;
+    padding-top: 80px;
+    font-size: 18px;
+  }
+
+  :global(.dark) article {
+    --blue: #99b7ff;
+    --node: #8eaaff;
+  }
+
+  h1 {
+    font-size: 58px;
+    font-weight: 720;
+    line-height: 1.12;
+    letter-spacing: -0.055em;
+  }
+
+  p {
+    line-height: 1.66;
+    color: var(--soft);
+    letter-spacing: -0.018em;
+    text-wrap: pretty;
+  }
+
+  p + p {
+    margin-top: 18px;
+  }
+
+  .stats {
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--muted);
+    margin: 6px 0 28px;
+  }
+
+  .stats span {
+    white-space: nowrap;
+  }
+
+  .stats span + span::before {
+    content: '·';
+    margin-inline: 8px;
+    opacity: 0.55;
+  }
+
+  p a,
+  li a {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: color-mix(in srgb, var(--blue) 40%, transparent);
+    text-underline-offset: 4px;
+  }
+
+  p a:hover,
+  li a:hover {
+    text-decoration-color: var(--blue);
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 4px;
+  }
+
+  .social {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+
+  .social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-size: 14px;
+    line-height: 21px;
+    border-radius: 20px;
+    background: var(--panel);
+  }
+
+  #wechat,
+  #changelog,
+  #updates {
+    scroll-margin-top: 88px;
+  }
+
+  #wechat {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding: 16px 20px 16px 24px;
+    margin: 40px -24px 0;
+    background: var(--panel);
+    border-radius: 24px;
+    color: var(--muted);
+    border: 1px solid rgb(125 125 128 / 6%);
+  }
+
+  .social a:hover,
+  #wechat:hover {
+    background: var(--chip);
+  }
+
+  #wechat span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--blue);
+  }
+
+  #wechat span::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #298764;
+  }
+
+  #wechat strong {
+    display: block;
+    margin-top: 6px;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  #wechat img {
+    width: 48%;
+    margin-left: auto;
+    border-radius: 12px;
+  }
+
+  #changelog {
+    margin-top: 48px;
+  }
+
+  h2 {
+    font-size: 29px;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    margin-bottom: 22px;
+  }
+
+  .year {
+    position: relative;
+    padding-left: 36px;
+  }
+
+  .year:not(:last-child) {
+    padding-bottom: 36px;
+  }
+
+  .year:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 22px;
+    bottom: -2px;
+    left: 5px;
+    width: 2px;
+    background: color-mix(in srgb, var(--node) 30%, transparent);
+  }
+
+  h3 {
+    font-size: 19px;
+    font-weight: 670;
+    line-height: 24px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h3::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--node);
+    border-radius: 50%;
+  }
+
+  .year:first-of-type h3::before {
+    background: var(--node);
+    box-shadow:
+      0 0 0 3px var(--aw-color-bg-page),
+      0 0 0 7px color-mix(in srgb, var(--node) 15%, transparent);
+  }
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 16px;
+    line-height: 25px;
+    margin-top: 8px;
+  }
+
+  .status {
+    flex: 0 0 80px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 17px;
+    color: #215641;
+    background: #d9f8e8;
+    border-radius: 10px;
+  }
+
+  .removed {
+    color: #893743;
+    background: #ffe3e6;
+  }
+
+  li img {
+    display: inline-block;
+    vertical-align: -3px;
+    margin-right: 6px;
+    border-radius: 23%;
+    box-shadow: 0 1px 4px #11112922;
+  }
+
+  @media (max-width: 760px) {
+    article {
+      padding-top: 32px;
+    }
+
+    h1 {
+      margin: 0 0 38px;
+      font-size: 39px;
+      line-height: 1.1;
+    }
+
+    .stats {
+      display: none;
+    }
+
+    .stats + p {
+      margin-top: 0;
+    }
+
+    p {
+      line-height: 1.55;
+    }
+
+    #wechat {
+      margin: 32px -12px 0;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+    }
+
+    #wechat img {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      width: 100%;
+    }
+
+    #changelog {
+      margin-top: 40px;
+    }
+
+    h2 {
+      font-size: 24px;
+    }
+
+    .year {
+      padding-left: 32px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .status {
+      flex-basis: 56px;
+    }
+
+    li {
+      gap: 9px;
+    }
+  }
+</style>
